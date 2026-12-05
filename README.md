@@ -26,7 +26,7 @@ speed over MQTT and reports real-time RPM telemetry.
   * **Tachometer Input:** Fan Sense Pin (Open-Collector, 2 pulses/rev) → 5V Pull-up → Optocoupler 2 → 3.3V 10 kΩ Pull-up → RPi Pin 22
 
 ### Schematics
-![final_schematic.png](docs/final_schematic.png)
+![Altium Schematic](docs/final_schematic.png)
 
 ## Prerequisites & Environment
 * **OS:** Raspberry Pi OS (developed on a course-provided Linux image)
@@ -53,7 +53,15 @@ speed over MQTT and reports real-time RPM telemetry.
 * Validated software RPM calculations against a physical **laser tachometer** across multiple duty cycles.
 
 ### Input to Control Pin (25 kHz)
-![control_pin_input_pwm.png](docs/control_pin_input_pwm.png)
+![Input to Control Pin](docs/control_pin_input_pwm.png)
 
 ### Output of Tachometer Pin (100% speed)
-![tach_pin_output_pwm.png](docs/tach_pin_output_pwm.png)
+![Output of Tach Pin](docs/tach_pin_output_pwm.png)
+
+## Build Instructions
+Build circuits as specified in Altium schematic. Make sure Hardware PWM is enabled for RPi Pin 12. 
+Download paho-mqtt from GitHub on RPi in `mqtt-fan` directory.
+
+* **Single-User** Run `python fan_controller_monitor.py`.
+* **Remote Controlled** Run `python mqtt_fan.py <name1> <name2>` 
+      on one device and `python command_center.py <name2> <name1>` on the other device.
